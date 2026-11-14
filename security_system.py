@@ -1,5 +1,6 @@
 from gpiozero import Button
 from gpiozero import OutputDevice
+from gpiozero import LED
 from time import sleep
 
 currentState = "DISARMED"
@@ -7,6 +8,8 @@ currentState = "DISARMED"
 
 reed_switch = Button(17)
 buzzer = OutputDevice(27)
+red = LED(19)
+green = LED(18)
 #function to tell the door has been opened
 def doorOpened():
     global currentState
@@ -18,6 +21,7 @@ def doorOpened():
         currentState = "ALARMING"
         print("Buzzer ON")
         buzzer.on()
+        red.blink()
         print("ATTN ALARMING")
 
 reed_switch.when_pressed = doorOpened
@@ -29,6 +33,7 @@ securitySystem = "RUNNING"
 while securitySystem == "RUNNING":
     
     if currentState == "DISARMED": 
+        green.on()
         print("DISARMED")
        
         #ask for arm code and store in variable
@@ -37,6 +42,8 @@ while securitySystem == "RUNNING":
         if arm_code == "999":
         #new state is armed
             currentState = "ARMED"
+            green.off()
+            red.on()
             print("ARMED")
         #if code is not correct prompt user for code again
         else: 
@@ -51,8 +58,10 @@ while securitySystem == "RUNNING":
                 print("DISARMED")
                 currentState = "DISARMED"
                 print("Buzzer OFF")
+                red.off()
+                green.on()
                 buzzer.off()
-                buzzer.close()
+                
     sleep(0.2)
     #---------------------------------END LOOP------------------------------
 
