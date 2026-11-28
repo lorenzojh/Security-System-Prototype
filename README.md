@@ -4,22 +4,27 @@ This is a Raspberry Pi security system prototype I’m building as a hands-on wa
 
 The project started out very simple with a button connected to the Raspberry Pi, mainly so I could understand how GPIO inputs work and how the Pi reads HIGH and LOW signals. From there I moved to using a reed switch module so the system can detect when a door opens or closes.
 
+I'm working towards a wireless security system with a simple interface that others could setup and use at home. 
+
 ## Current Features
 
 Right now the system can:
 
-- Start in a `DISARMED` state
-- Arm the system using a code
+- Arm and disarm the system using a code
 - Detect when the door opens using a reed switch
+- 15 second entry delay before alarm is triggered
 - Change from `ARMED` to `ALARMING` when the door opens
 - Turn on an active buzzer when the alarm is triggered
-- Disarm the system using the correct code
-- Turn off the buzzer when the system is disarmed
+- Red and green LED'S to indicate system status
+- Disarm the entry delay timer and alarm trigger using the correct code
+- Thread synchronization to prevent race conditions with timer and user input
+- 
 
 The main system states are:
 
-- `DISARMED`
+- `DISARMED` 
 - `ARMED`
+- 'ENTRY_DELAY'
 - `ALARMING`
 
 The reed switch is connected to GPIO17 and is used to simulate a basic door sensor. When the magnet is close to the reed switch, the door is treated as closed. When the magnet moves away, the program detects that event and can trigger the alarm if the system is armed.
@@ -57,6 +62,8 @@ Right now I’m using:
 - 5850 Transistor
 - 1kΩ Reisistor
 - Jumper wires
+- Green LED
+- Red LED
 
 Current reed switch wiring:
 
@@ -78,10 +85,8 @@ I want to keep building this out slowly and eventually make it feel more like a 
 Some things I want to add are:
 
 - Motion sensor
-- LEDs for system status
-- Physical keypad for arming and disarming
-- Web dashboard
-- Door and sensor status
+- Native iPhone app
+- Wireless siren
 - Event history
 - Notifications
 - Camera integration
